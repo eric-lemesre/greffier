@@ -18,6 +18,13 @@ versionnement : [SemVer](https://semver.org/lang/fr/).
   `tools/ci.sh`. Exigence `journal-du-service` révisée en ~2,
   `journal-en-fichier` approuvée.
 
+### Corrigé
+
+- Porte de journalisation reprise d'alm-forge (D-2026-12-01 du gabarit) :
+  elle voit les attributs sur plusieurs lignes, un secret sous un conteneur,
+  une erreur en `Debug` dans le texte d'un message et le code placé après un
+  `#[cfg(test)]`, et échoue si sa lecture se perd.
+
 ## [0.3.0] - 2026-11-03
 
 ### Ajouté
