@@ -5,6 +5,12 @@ versionnement : [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+
+- Fichiers repris d'alm-forge déclarés dans `tools/gabarit.txt` et vérifiés
+  par la porte `tools/gabarit.sh` : une copie identique ne se modifie plus sur
+  place, les corrections arrivent du gabarit (ADR-0024 du gabarit).
+
 ### Modifié
 
 - Journal du service en fichier (ADR-0008, D-2026-11-12, règle commune de

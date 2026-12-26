@@ -248,6 +248,10 @@ prepare ; printf '#[derive(Debug)]\npub struct R {\n    #[cfg(test)]\n    pub to
 attend_echec K2 'src/lib.rs:7'
 prepare ; printf '#![cfg(test)]\nfn t() { println!("x"); }\n' > "${D}/src/essais.rs"
 attend_passage K3
+prepare ; printf 'mod essais {\n    #![cfg(test)]\n    fn t() { println!("x"); }\n    fn u() { dbg!(1); }\n}\n' >> "${D}/src/lib.rs"
+attend_passage K5
+echo 'pub fn h() { println!("x"); }' >> "${D}/src/lib.rs"
+attend_echec K6 'src/lib.rs:8 — diagnostic'
 
 echo "journalisation-test — [L] chaînes, commentaires et caractères littéraux : leur contenu ne compte pas"
 prepare ; ajoute <<'RS'

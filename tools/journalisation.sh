@@ -198,8 +198,8 @@ for p in ${paquets}; do
             function finAttribut() {
                 if (attr ~ /^[[:space:]]*cfg_attr[[:space:]]*\([[:space:]]*test[[:space:]]*,/) return
                 if (attr ~ /^[[:space:]]*cfg[[:space:]]*\([[:space:]]*(test[[:space:]]*\)|all[[:space:]]*\([[:space:]]*test[[:space:]]*[,)])/) {
-                    if (interne) { fichierTest = 1 ; exit }
-                    saut = NR ; profs = 0 ; angles = 0 ; debug = 0
+                    if (interne && blocs == 0) { fichierTest = 1 ; exit }
+                    saut = NR ; sautbloc = interne ; profs = 0 ; angles = 0 ; debug = 0
                     return
                 }
                 if (attr ~ /^[[:space:]]*(cfg_attr[[:space:]]*\(.*,[[:space:]]*)?(tracing::)?instrument([^[:alnum:]_]|$)/ && attr !~ /(^|[^[:alnum:]_])skip_all([^[:alnum:]_]|$)/)
@@ -209,7 +209,8 @@ for p in ${paquets}; do
 
             # Élément sous #[cfg(test)] : sauté en entier, et lui seul. Il finit
             # à son « ; », à sa dernière accolade, à la virgule d un champ, ou à
-            # l accolade fermante de ce qui le contient.
+            # l accolade fermante de ce qui le contient. Un #![cfg(test)] dans un
+            # bloc (sautbloc) vise ce bloc : seule son accolade fermante y met fin.
             function sauter(c,    t) {
                 gsub(/->|=>/, "  ", c)
                 while (match(c, /[][(){}<>,;]/)) {
@@ -220,8 +221,8 @@ for p in ${paquets}; do
                     else if (t ~ /[])}]/) {
                         if (profs == 0) { saut = 0 ; return substr(c, RSTART) }
                         profs--
-                        if (t == "}" && profs == 0) { saut = 0 ; return substr(c, RSTART + 1) }
-                    } else if (profs == 0 && (t == ";" || angles == 0)) { saut = 0 ; return substr(c, RSTART + 1) }
+                        if (t == "}" && profs == 0 && !sautbloc) { saut = 0 ; return substr(c, RSTART + 1) }
+                    } else if (!sautbloc && profs == 0 && (t == ";" || angles == 0)) { saut = 0 ; return substr(c, RSTART + 1) }
                     c = substr(c, RSTART + 1)
                 }
                 return ""
@@ -285,6 +286,7 @@ for p in ${paquets}; do
 
             # --- A, D et repérage des types (C) ---
             function ordinaire(c) {
+                blocs += gsub(/[{]/, "{", c) - gsub(/[}]/, "}", c)
                 if (c ~ /^[[:space:]]*$/) return
                 if (estlib == 1) {
                     if (c ~ /tracing_subscriber/) abonne = 1

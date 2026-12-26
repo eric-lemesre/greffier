@@ -64,3 +64,5 @@ tools/socle-test.sh
 tools/statuts-test.sh
 tools/statuts.sh
 tools/todo.sh
+tools/gabarit.sh
+tools/gabarit-test.sh

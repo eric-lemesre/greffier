@@ -43,6 +43,8 @@ main.
 | [14. Audit de réalisation](14-audit-de-realisation.md) | Le livré tient-il l'exigence — le générateur compte, l'humain juge |
 | [15. Cadrage des nouvelles fonctionnalités](15-cadrage-des-nouvelles-fonctionnalites.md) | L'amont du circuit : de la demande éparse à la proposition |
 | [16. Validation des écrans](16-validation-des-ecrans.md) | Trois étages mécanisés ; l'humain garde le veto et le goût |
+| [17. Journalisation](17-journalisation.md) | Projets Rust : abonné dans le binaire, secrets écartés par le type, corrélation, journald ; quatre règles vérifiées par une porte |
+| [18. Répercussion du gabarit](18-repercussion-du-gabarit.md) | Fichiers repris du gabarit, copies identiques ou adaptées, alignement des projets |
 
 ## Principes transverses
 
